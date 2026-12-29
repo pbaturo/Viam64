@@ -36,7 +36,7 @@ impl Mos6502 {
     }
 
     pub fn get_n_sp_flag(&self) -> bool {
-        return self.sp_reg & 0b1000_0000 != 0;
+        self.sp_reg & 0b1000_0000 != 0
     }
 
     fn set_n_sp_flag(&mut self, flag: bool) {
