@@ -1,0 +1,8 @@
+{
+  "name": "Rust Dev (Neovim + Tailscale)",
+  "image": "mcr.microsoft.com/devcontainers/rust:latest",
+  "features": {
+    "ghcr.io/tailscale/codespace/tailscale": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y tmux ripgrep fd-find curl && sudo ln -sf $(command -v fdfind) /usr/local/bin/fd && rustup component add rust-analyzer && curl -fsSLO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz && sudo rm -rf /opt/nvim-linux-x86_64 && sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz && sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim && rm nvim-linux-x86_64.tar.gz && printf 'set -g default-terminal \"tmux-256color\"\\nset -s set-clipboard on\\n' > ~/.tmux.conf && ([ -d ~/.config/nvim ] || (git clone https://github.com/LazyVim/starter ~/.config/nvim && rm -rf ~/.config/nvim/.git))"
+}
