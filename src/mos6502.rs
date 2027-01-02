@@ -6,6 +6,14 @@ pub struct Ram {
     mem: [u8; MEM_SIZE_64K],
 }
 
+impl Default for Ram {
+    fn default() -> Self {
+        Ram {
+            mem: [0; MEM_SIZE_64K],
+        }
+    }
+}
+
 impl Ram {
     pub fn new() -> Self {
         Self {
@@ -14,6 +22,7 @@ impl Ram {
     }
 }
 
+#[derive(Default)]
 pub struct Mos6502 {
     a_reg: u8,
     x_reg: u8,
@@ -39,7 +48,7 @@ impl Mos6502 {
         self.sp_reg & 0b1000_0000 != 0
     }
 
-    fn set_n_sp_flag(&mut self, flag: bool) {
+    pub fn set_n_sp_flag(&mut self, flag: bool) {
         if flag {
             self.sp_reg |= 0b1111_1111
         } else {
@@ -88,7 +97,7 @@ mod tests {
         let mut cpu = Mos6502::new();
         cpu.sp_reg = 0x3F;
         cpu.set_n_sp_flag(true);
-        assert_eq!(cpu.get_n_sp_flag(), true);
+        assert!(cpu.get_n_sp_flag());
     }
 
     #[test]
@@ -96,6 +105,6 @@ mod tests {
         let mut cpu = Mos6502::new();
         cpu.sp_reg = 0xF7;
         cpu.set_n_sp_flag(false);
-        assert_eq!(cpu.get_n_sp_flag(), false);
+        assert!(!cpu.get_n_sp_flag());
     }
 }
